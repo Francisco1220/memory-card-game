@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react'
 
-function Cards ({finalUrls}) {
-
-    const [cardClicked, setCardClicked] = useState([]);
+function Cards ({finalUrls, cardClicked, setCardClicked}) {
     
     // Convert finalUrls object to array
        const urlKeysArr = Object.keys(finalUrls);

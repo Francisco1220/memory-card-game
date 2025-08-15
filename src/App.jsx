@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
-import './App.css'
-import Cards from './Cards.jsx'
+import { useState, useEffect } from 'react';
+import './App.css';
+import Cards from './Cards.jsx';
+import Scoreboard from './Scoreboard.jsx';
 
 function App() {
   
@@ -20,6 +21,7 @@ function App() {
   }
 
   const [finalUrls, setFinalUrls] = useState({});
+  const [cardClicked, setCardClicked] = useState([]);
 
   // On mount, fetch data from api
   useEffect (() => {
@@ -41,11 +43,10 @@ function App() {
       </div>
       <div id="main-content">
         <div id="scoreboard">
-          <p>Current Score:</p>
-          <p>Best Score:</p>
+          <Scoreboard cardClicked={cardClicked} setCardClicked={setCardClicked}/>
         </div>
         <div id="grid-container">
-          <Cards finalUrls={finalUrls} />
+          <Cards finalUrls={finalUrls} cardClicked={cardClicked} setCardClicked={setCardClicked} />
         </div>
       </div>
     </div>
