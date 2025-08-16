@@ -22,6 +22,8 @@ function App() {
 
   const [finalUrls, setFinalUrls] = useState({});
   const [cardClicked, setCardClicked] = useState([]);
+  const [score, setScore] = useState(0);
+  const [bestScore, setBestScore] = useState(0);
 
   // On mount, fetch data from api
   useEffect (() => {
@@ -43,10 +45,10 @@ function App() {
       </div>
       <div id="main-content">
         <div id="scoreboard">
-          <Scoreboard cardClicked={cardClicked} setCardClicked={setCardClicked}/>
+          <Scoreboard score={score} bestScore={bestScore}/>
         </div>
         <div id="grid-container">
-          <Cards finalUrls={finalUrls} cardClicked={cardClicked} setCardClicked={setCardClicked} />
+          <Cards finalUrls={finalUrls} cardClicked={cardClicked} setCardClicked={setCardClicked} score={score} setScore={setScore} bestScore={bestScore} setBestScore={setBestScore}/>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-function Cards ({finalUrls, cardClicked, setCardClicked}) {
+function Cards ({finalUrls, cardClicked, setCardClicked, score, setScore, bestScore, setBestScore}) {
     
     // Convert finalUrls object to array
        const urlKeysArr = Object.keys(finalUrls);
@@ -15,10 +15,26 @@ function Cards ({finalUrls, cardClicked, setCardClicked}) {
 
       return array;
     }
+    
+
+    // When game over, check is last score is greater than best score
+    function checkBestScore (lastScore) {
+        if (lastScore > bestScore) {
+            setBestScore(lastScore);
+        } else {
+            return;
+        }
+    }
 
     function handleClick (e) {
-        setCardClicked([...cardClicked, e.currentTarget.id]);
-        console.log(cardClicked);
+        if (cardClicked.includes(`${e.currentTarget.id}`)) {
+            checkBestScore(score);
+            setCardClicked([]);
+            setScore(0);
+        } else {
+            setCardClicked([...cardClicked, e.currentTarget.id]);
+            setScore(prev => prev + 1);
+        }
     }
     
     useEffect (() => {
